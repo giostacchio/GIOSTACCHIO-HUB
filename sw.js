@@ -1,5 +1,5 @@
-const CACHE='giostacchio-hub-v8';
-const CORE=['./','./index.html','./cna-lampo.html','./arbitro-assente.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='giostacchio-hub-v9';
+const CORE=['./','./index.html','./cna-lampo.html','./arbitro-assente.html','./asm70-training-lab.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));
