@@ -1,5 +1,5 @@
-const CACHE='giostacchio-hub-v9';
-const CORE=['./','./index.html','./cna-lampo.html','./arbitro-assente.html','./asm70-training-lab.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='giostacchio-hub-v10';
+const CORE=['./','./index.html','./cna-lampo.html','./arbitro-assente.html','./asm70-training-lab.html','./asm70-training-lab.html?rev=4','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));
@@ -25,7 +25,7 @@ self.addEventListener('fetch',e=>{
           caches.open(CACHE).then(c=>c.put(e.request,copy));
           return r;
         })
-        .catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html')))
+        .catch(()=>caches.match(e.request).then(r=>r||((new URL(e.request.url)).pathname.endsWith('/asm70-training-lab.html')?caches.match('./asm70-training-lab.html'):caches.match('./index.html'))))
     );
     return;
   }
